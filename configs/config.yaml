@@ -1,0 +1,21 @@
+
+data:
+  csv_folders:
+    - "data/raw/metric_1_files"
+    - "data/raw/metric_2_files"
+    - "data/raw/metric_3_files"
+  json_folders:
+    - "data/raw/operator_metric1_result_mapped_renamed"
+    - "data/raw/operator_metric2_result_mapped_renamed"
+    - "data/raw/operator_metric3_result_mapped_renamed"
+
+model:
+  method: "isolation_forest"   
+  n_estimators: 100              
+  contamination: 0.01
+
+stream:
+  interval_seconds: 10            # частота обновления
+
+output:
+  model_path: "models/anomaly_model.pkl"
